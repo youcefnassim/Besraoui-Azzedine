@@ -728,7 +728,7 @@ window.AppRenderer = (function () {
               ${
                 whatsappHref
                   ? `<a class="contact-channel__value" href="${U.escapeHtml(whatsappHref)}" target="_blank" rel="noopener noreferrer">
-                      +${U.escapeHtml(U.sanitizePhoneDigits(contact.whatsappNumber))}
+                      ${U.escapeHtml(contact.whatsappDisplay || `+${U.sanitizePhoneDigits(contact.whatsappNumber)}`)}
                     </a>`
                   : `<span class="contact-channel__value contact-channel__value--pending">${U.escapeHtml(contact.whatsappDisplayPlaceholder)}</span>`
               }

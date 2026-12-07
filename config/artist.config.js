@@ -319,8 +319,9 @@ window.ARTIST_CONFIG = {
     title: "RÉSERVER L'ARTISTE",
     intro:
       "Pour vos concerts, festivals, soirées privées, galas, passages télévisés et collaborations artistiques, préparez votre demande ou contactez le management.",
-    // Chiffres internationaux sans '+' ni espaces (ex. "213550000000"). Laisser vide tant que non confirmé.
-    whatsappNumber: "",
+    // Chiffres internationaux sans '+' ni espaces (ex. "213554177358").
+    whatsappNumber: "213554177358",
+    whatsappDisplay: "+213 554 177 358",
     whatsappDisplayPlaceholder: "[NUMÉRO WHATSAPP À RENSEIGNER]",
     whatsappDefaultMessage:
       "Bonjour, je souhaite obtenir des informations concernant la réservation de BASRAOUI AZZEDINE pour un événement.",
