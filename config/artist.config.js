@@ -142,6 +142,8 @@ window.ARTIST_CONFIG = {
     title: "VOIR & ÉCOUTER",
     intro:
       "Passages télévisés et vidéos YouTube officielles. Les miniatures sont générées directement à partir des identifiants YouTube avec lecture intégrée et lien direct.",
+    channelUrl: "https://youtube.com/@izzedin_basraoui?si=bAeMDudlnuMAKOnJ",
+    channelCtaLabel: "Chaîne YouTube Officielle",
     items: [
       {
         id: "video-01",
@@ -346,8 +348,8 @@ window.ARTIST_CONFIG = {
       {
         id: "youtube",
         name: "YouTube",
-        handleLabel: "Chaîne officielle (A Z Z O)",
-        url: "https://www.youtube.com/@izzedin_basraoui",
+        handleLabel: "@izzedin_basraoui",
+        url: "https://youtube.com/@izzedin_basraoui?si=bAeMDudlnuMAKOnJ",
         available: true,
       },
       {

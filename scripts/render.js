@@ -340,10 +340,26 @@ window.AppRenderer = (function () {
       .join("");
 
     mount.innerHTML = `
-      <div class="section-header reveal">
-        <span class="section-eyebrow">${U.escapeHtml(videos.label)}</span>
-        <h2 class="section-title" id="videos-heading">${U.escapeHtml(videos.title)}</h2>
-        <p class="section-intro">${U.escapeHtml(videos.intro)}</p>
+      <div class="music-toolbar reveal">
+        <div class="section-header">
+          <span class="section-eyebrow">${U.escapeHtml(videos.label)}</span>
+          <h2 class="section-title" id="videos-heading">${U.escapeHtml(videos.title)}</h2>
+          <p class="section-intro">${U.escapeHtml(videos.intro)}</p>
+        </div>
+        ${
+          videos.channelUrl
+            ? `<a
+                class="btn btn--outline"
+                href="${U.escapeHtml(videos.channelUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ${U.getIcon("youtube")}
+                <span>${U.escapeHtml(videos.channelCtaLabel || "Chaîne YouTube")}</span>
+                ${U.getIcon("external")}
+              </a>`
+            : ""
+        }
       </div>
       <div class="cards-grid-2">
         ${cardsHtml}
