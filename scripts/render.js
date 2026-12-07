@@ -176,97 +176,6 @@ window.AppRenderer = (function () {
     `;
   }
 
-  function renderMusic(config, activeFilter) {
-    const mount = document.getElementById("music-mount");
-    if (!mount) return;
-    const { music } = config;
-    const filter = activeFilter || "Tout";
-    const categories = [
-      { key: "Tout", label: "Tout" },
-      { key: "Single", label: "Single" },
-      { key: "EP", label: "EP" },
-      { key: "Album", label: "Album" },
-    ];
-
-    const filteredItems =
-      filter === "Tout"
-        ? music.items
-        : music.items.filter((item) => item.type.toLowerCase() === filter.toLowerCase());
-
-    const tabsHtml = categories
-      .map(
-        (cat) => `
-        <button
-          class="filter-tab ${cat.key === filter ? "is-active" : ""}"
-          type="button"
-          data-music-filter="${U.escapeHtml(cat.key)}"
-          aria-pressed="${cat.key === filter ? "true" : "false"}"
-        >
-          ${U.escapeHtml(cat.label)}
-        </button>`
-      )
-      .join("");
-
-    const cardsHtml = filteredItems
-      .map((item) => {
-        const platforms = [
-          { key: "youtube", label: "YouTube", url: item.links && item.links.youtube },
-          { key: "spotify", label: "Spotify", url: item.links && item.links.spotify },
-          { key: "soundcloud", label: "SoundCloud", url: item.links && item.links.soundcloud },
-        ];
-
-        const linksHtml = platforms
-          .map((pf) =>
-            pf.url
-              ? `<a class="platform-chip" href="${U.escapeHtml(pf.url)}" target="_blank" rel="noopener noreferrer">${U.escapeHtml(pf.label)} ${U.getIcon("external")}</a>`
-              : `<span class="platform-chip platform-chip--pending" aria-disabled="true">${U.escapeHtml(pf.label)} · À venir</span>`
-          )
-          .join("");
-
-        return `
-          <article class="release-card reveal is-visible">
-            <div class="release-card__media">
-              <img
-                src="${U.escapeHtml(item.cover)}"
-                alt="${U.escapeHtml(item.coverAlt)}"
-                loading="lazy"
-              >
-              <span class="release-card__type">${U.escapeHtml(item.type)}</span>
-            </div>
-            <div class="release-card__body">
-              <span class="release-card__date">${U.escapeHtml(item.releaseDate)}</span>
-              <h3 class="release-card__title">${U.escapeHtml(item.title)}</h3>
-              ${
-                item.isPlaceholder
-                  ? '<span class="placeholder-pill" style="align-self:flex-start;">Emplacement éditable</span>'
-                  : ""
-              }
-              <div class="release-card__links">
-                ${linksHtml}
-              </div>
-            </div>
-          </article>`;
-      })
-      .join("");
-
-    mount.innerHTML = `
-      <div class="music-toolbar reveal is-visible">
-        <div class="section-header">
-          <span class="section-eyebrow">${U.escapeHtml(music.label)}</span>
-          <h2 class="section-title" id="music-heading">${U.escapeHtml(music.title)}</h2>
-          <p class="section-intro">${U.escapeHtml(music.intro)}</p>
-        </div>
-        <div class="filter-tabs" role="group" aria-label="Filtrer la discographie par format">
-          ${tabsHtml}
-        </div>
-      </div>
-
-      <div class="cards-grid-3">
-        ${cardsHtml}
-      </div>
-    `;
-  }
-
   function renderVideos(config) {
     const mount = document.getElementById("videos-mount");
     if (!mount) return;
@@ -340,7 +249,7 @@ window.AppRenderer = (function () {
       .join("");
 
     mount.innerHTML = `
-      <div class="music-toolbar reveal">
+      <div class="section-toolbar reveal">
         <div class="section-header">
           <span class="section-eyebrow">${U.escapeHtml(videos.label)}</span>
           <h2 class="section-title" id="videos-heading">${U.escapeHtml(videos.title)}</h2>
@@ -913,7 +822,6 @@ window.AppRenderer = (function () {
         <nav class="footer-nav" aria-label="Navigation pied de page">
           <a href="#home">Accueil</a>
           <a href="#about">À propos</a>
-          <a href="#music">Musique</a>
           <a href="#videos">Vidéos</a>
           <a href="#live">Live</a>
           <a href="#gallery">Galerie</a>
@@ -943,7 +851,6 @@ window.AppRenderer = (function () {
     applyTextBindings(config);
     renderHero(config);
     renderAbout(config);
-    renderMusic(config, "Tout");
     renderVideos(config);
     renderLive(config);
     renderGallery(config);
@@ -955,6 +862,5 @@ window.AppRenderer = (function () {
 
   return {
     renderAll,
-    renderMusic,
   };
 })();

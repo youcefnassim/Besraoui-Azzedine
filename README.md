@@ -5,7 +5,7 @@ Site portfolio officiel en français, conçu dans une esthétique **Dark Luxury*
 ## Structure du Projet
 
 - `index.html` — Structure HTML5 sémantique en français (`lang="fr"`), métadonnées SEO/Open Graph, JSON-LD et modales
-- `config/artist.config.js` — Configuration centralisée (identité, biographie, discographie, vidéos, galerie, événements et booking)
+- `config/artist.config.js` — Configuration centralisée (identité, biographie, vidéos, moments live, galerie, événements et booking)
 - `styles/tokens.css` — Palette noire et dorée (`#080808`, `#111111`, `#181818`, `#C5A15B`, `#E0C58A`, `#F5F0E7`, `#A5A5A5`, `#292929`) et variables typographiques
 - `styles/base.css` — Réinitialisation CSS, accessibilité, animations subtiles (`prefers-reduced-motion`) et composants de base
 - `styles/sections.css` — Styles de toutes les sections, lecteur vidéo portrait/paysage, visionneuse lightbox et responsive (320px–1440px+)
@@ -19,11 +19,10 @@ Site portfolio officiel en français, conçu dans une esthétique **Dark Luxury*
 
 Modifiez uniquement `config/artist.config.js` :
 
-1. **Photographies officielles** : placez vos images dans `assets/images/`, mettez à jour `hero.image`, `about.portrait` et `gallery.items`, puis passez `isPlaceholder` / `isPlaceholderPortrait` à `false`.
-2. **Discographie** : renseignez vos titres, dates de sortie, pochettes et liens YouTube / Spotify / SoundCloud dans `music.items`.
-3. **Contact Booking** : renseignez `contact.whatsappNumber` (indicatif international sans `+`, ex. `213550000000`) et `contact.email`.
-4. **Événements** : ajoutez les concerts confirmés dans `events.items`.
-5. **Nom de domaine** : remplacez `https://your-artist-domain.example` dans `robots.txt`, `sitemap.xml` et `config/artist.config.js`.
+1. **Photographies officielles** : placez vos images dans `assets/image/`, mettez à jour `hero.image` et `about.portrait`, puis passez `isPlaceholder` / `isPlaceholderPortrait` à `false`.
+2. **Contact Booking** : les canaux WhatsApp, e-mail, YouTube, TikTok, Instagram et Facebook sont configurés dans `contact`.
+3. **Événements** : ajoutez les concerts confirmés dans `events.items`.
+4. **Nom de domaine** : remplacez `https://your-artist-domain.example` dans `robots.txt`, `sitemap.xml` et `config/artist.config.js`.
 
 ## Aperçu Local & Déploiement Gratuit
 

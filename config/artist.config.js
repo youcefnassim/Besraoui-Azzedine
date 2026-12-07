@@ -35,8 +35,8 @@ window.ARTIST_CONFIG = {
     isPlaceholder: true,
     placeholderBadge: "Photo à venir",
     primaryCta: {
-      label: "DÉCOUVRIR SA MUSIQUE",
-      href: "#music",
+      label: "DÉCOUVRIR SES VIDÉOS",
+      href: "#videos",
     },
     secondaryCta: {
       label: "RÉSERVER L'ARTISTE",
@@ -82,57 +82,6 @@ window.ARTIST_CONFIG = {
         label: "Parcours & Scènes",
         value: "[Jalons de carrière à compléter]",
         isPlaceholder: true,
-      },
-    ],
-  },
-
-  music: {
-    label: "DISCOGRAPHIE",
-    title: "MUSIQUE & SORTIES",
-    intro:
-      "Espace dédié aux singles, EPs et albums officiels. Les titres, dates de sortie, pochettes et liens d'écoute sont entièrement personnalisables depuis artist.config.js.",
-    items: [
-      {
-        id: "release-01",
-        type: "Single",
-        title: "[TITRE DU SINGLE À VENIR]",
-        releaseDate: "Date de sortie à confirmer",
-        cover: "./assets/placeholders/release-single.svg",
-        coverAlt: "Emplacement temporaire de pochette pour le prochain single",
-        isPlaceholder: true,
-        links: {
-          youtube: null,
-          spotify: null,
-          soundcloud: null,
-        },
-      },
-      {
-        id: "release-02",
-        type: "EP",
-        title: "[TITRE DE L'EP À VENIR]",
-        releaseDate: "Date de sortie à confirmer",
-        cover: "./assets/placeholders/release-ep.svg",
-        coverAlt: "Emplacement temporaire de pochette pour le prochain EP",
-        isPlaceholder: true,
-        links: {
-          youtube: null,
-          spotify: null,
-          soundcloud: null,
-        },
-      },
-      {
-        id: "release-03",
-        type: "Album",
-        title: "[TITRE DE L'ALBUM À VENIR]",
-        releaseDate: "Date de sortie à confirmer",
-        cover: "./assets/placeholders/release-album.svg",
-        coverAlt: "Emplacement temporaire de pochette pour le prochain album",
-        isPlaceholder: true,
-        links: {
-          youtube: null,
-          spotify: null,
-          soundcloud: null,
-        },
       },
     ],
   },

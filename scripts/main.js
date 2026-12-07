@@ -36,7 +36,7 @@
 
   function initSectionObserver() {
     const navLinks = Array.from(document.querySelectorAll(".primary-nav .nav-link"));
-    const sectionIds = ["home", "about", "music", "videos", "live", "gallery", "events", "contact"];
+    const sectionIds = ["home", "about", "videos", "live", "gallery", "events", "contact"];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -126,18 +126,6 @@
       if (e.key === "Escape" && drawer.classList.contains("is-open")) {
         setDrawerState(false);
       }
-    });
-  }
-
-  function initMusicFiltering() {
-    const musicMount = document.getElementById("music-mount");
-    if (!musicMount) return;
-
-    musicMount.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-music-filter]");
-      if (!btn) return;
-      const category = btn.getAttribute("data-music-filter");
-      R.renderMusic(config, category);
     });
   }
 
@@ -492,7 +480,6 @@
     initSectionObserver();
     initScrollReveal();
     initMobileDrawer();
-    initMusicFiltering();
     initInlineVideos();
     initVideoModal();
     initGalleryCarousel();
