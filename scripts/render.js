@@ -520,7 +520,7 @@ window.AppRenderer = (function () {
       .map(
         (item, index) => `
         <button
-          class="gallery-item reveal"
+          class="gallery-item"
           type="button"
           data-open-lightbox="${index}"
           aria-label="Ouvrir ${U.escapeHtml(item.category)} dans la visionneuse"
@@ -573,7 +573,42 @@ window.AppRenderer = (function () {
           : ""
       }
 
-      <div class="gallery-grid">
+      <div class="gallery-controls-bar reveal">
+        <span class="gallery-hint">
+          Glisser · <strong id="gallery-progress">1 / ${(gallery.items || []).length}</strong>
+        </span>
+        <div class="gallery-scroll-btns" role="group" aria-label="Contrôles de défilement de la galerie">
+          <button
+            class="gallery-arrow"
+            id="gallery-scroll-prev"
+            type="button"
+            aria-label="Faire défiler la galerie vers la gauche"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button
+            class="gallery-arrow"
+            id="gallery-scroll-next"
+            type="button"
+            aria-label="Faire défiler la galerie vers la droite"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="gallery-track reveal"
+        id="gallery-track"
+        tabindex="0"
+        role="region"
+        aria-label="Galerie photographique défilante"
+      >
         ${itemsHtml}
       </div>
     `;

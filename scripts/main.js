@@ -429,6 +429,63 @@
     updateLinks();
   }
 
+  function initGalleryCarousel() {
+    const track = document.getElementById("gallery-track");
+    const prevBtn = document.getElementById("gallery-scroll-prev");
+    const nextBtn = document.getElementById("gallery-scroll-next");
+    const progressEl = document.getElementById("gallery-progress");
+
+    if (!track) return;
+    const cards = Array.from(track.querySelectorAll(".gallery-item"));
+    if (cards.length === 0) return;
+
+    const getStepWidth = () => {
+      const firstCard = cards[0];
+      const style = window.getComputedStyle(track);
+      const gap = parseFloat(style.columnGap || style.gap || "20") || 20;
+      return firstCard.getBoundingClientRect().width + gap;
+    };
+
+    const syncButtons = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const x = track.scrollLeft;
+      if (prevBtn) prevBtn.disabled = x <= 4;
+      if (nextBtn) nextBtn.disabled = x >= maxScroll - 4;
+
+      if (progressEl) {
+        const step = Math.max(1, getStepWidth());
+        const idx = Math.min(cards.length, Math.max(1, Math.round(x / step) + 1));
+        progressEl.textContent = `${idx} / ${cards.length}`;
+      }
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        track.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        track.scrollBy({ left: getStepWidth(), behavior: "smooth" });
+      });
+    }
+
+    track.addEventListener("scroll", syncButtons, { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        track.scrollBy({ left: getStepWidth(), behavior: "smooth" });
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        track.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
+      }
+    });
+
+    window.addEventListener("resize", syncButtons, { passive: true });
+    syncButtons();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     R.renderAll(config);
     initScrollChrome();
@@ -438,6 +495,7 @@
     initMusicFiltering();
     initInlineVideos();
     initVideoModal();
+    initGalleryCarousel();
     initGalleryLightbox();
     initInquiryComposer();
   });

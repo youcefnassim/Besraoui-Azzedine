@@ -984,14 +984,94 @@
   color: var(--text-secondary);
 }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+.gallery-controls-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.gallery-hint {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.gallery-hint strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.gallery-scroll-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gallery-arrow {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-light);
+  transition:
+    background-color var(--duration-fast) var(--ease-luxury),
+    color var(--duration-fast) var(--ease-luxury),
+    opacity var(--duration-fast);
+}
+
+.gallery-arrow:hover:not(:disabled) {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-primary);
+}
+
+.gallery-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.gallery-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--bg-card);
+}
+
+.gallery-track::-webkit-scrollbar {
+  height: 5px;
+}
+
+.gallery-track::-webkit-scrollbar-track {
+  background: var(--bg-card);
+}
+
+.gallery-track::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 999px;
 }
 
 .gallery-item {
   position: relative;
+  flex: 0 0 84%;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   background-color: var(--bg-card);
@@ -1806,9 +1886,12 @@
 
   .milestones-grid,
   .cards-grid-2,
-  .gallery-grid,
   .form-row-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-item {
+    flex: 0 0 calc((100% - 1.25rem) / 2.2);
   }
 
   .cards-grid-3 {
@@ -1848,8 +1931,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .gallery-item {
+    flex: 0 0 calc((100% - 2.5rem) / 2.65);
   }
 
   .contact-grid {
