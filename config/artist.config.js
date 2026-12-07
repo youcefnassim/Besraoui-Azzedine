@@ -327,8 +327,8 @@ window.ARTIST_CONFIG = {
     whatsappDisplayPlaceholder: "[NUMÉRO WHATSAPP À RENSEIGNER]",
     whatsappDefaultMessage:
       "Bonjour, je souhaite obtenir des informations concernant la réservation de BASRAOUI AZZEDINE pour un événement.",
-    // E-mail officiel du management (ex. "booking@domaine.com"). Laisser vide tant que non confirmé.
-    email: "",
+    // E-mail officiel du management.
+    email: "izzeddinbasraoui@gmail.com",
     emailDisplayPlaceholder: "[E-MAIL PROFESSIONNEL À RENSEIGNER]",
     socials: [
       {
@@ -355,9 +355,9 @@ window.ARTIST_CONFIG = {
       {
         id: "tiktok",
         name: "TikTok",
-        handleLabel: "Non fourni",
-        url: null,
-        available: false,
+        handleLabel: "@yuzeee25",
+        url: "https://tiktok.com/@yuzeee25?_r=1&_t=ZS-9C2IkrJ7GGy",
+        available: true,
       },
     ],
   },
