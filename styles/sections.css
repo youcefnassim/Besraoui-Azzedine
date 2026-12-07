@@ -1008,7 +1008,7 @@
 
 .gallery-item__media {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background-color: var(--bg-primary);
 }
@@ -1017,6 +1017,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 18%;
   transition: transform var(--duration-slow) var(--ease-luxury);
 }
 
@@ -1069,37 +1070,65 @@
    SECTION 08: NEWS & ANNOUNCEMENTS
    -------------------------------------------------------------------------- */
 .announcement-card {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: clamp(1.75rem, 4.5vw, 3.25rem);
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-left: 3px solid var(--gold);
+  transition:
+    border-color var(--duration-med) var(--ease-luxury),
+    transform var(--duration-med) var(--ease-luxury);
 }
 
-.announcement-card--has-image {
-  align-items: center;
+.announcement-card:hover {
+  border-color: var(--gold-border);
+  transform: translateY(-3px);
 }
 
-.announcement-card__media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-primary);
+.announcement-card__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
-.announcement-card__media img {
+.announcement-card__bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
+  filter: saturate(0.82);
+  transition: transform var(--duration-slow) var(--ease-luxury);
+}
+
+.announcement-card:hover .announcement-card__bg img {
+  transform: scale(1.03);
+}
+
+.announcement-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(8, 8, 8, 0.95) 0%,
+    rgba(8, 8, 8, 0.86) 52%,
+    rgba(8, 8, 8, 0.52) 100%
+  );
 }
 
 .announcement-card__body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1rem;
+}
+
+.announcement-card:hover .announcement-card__cta {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
 }
 
 .announcement-card__meta {
@@ -1820,7 +1849,7 @@
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .contact-grid {

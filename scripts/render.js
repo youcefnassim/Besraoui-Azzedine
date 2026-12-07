@@ -584,6 +584,7 @@ window.AppRenderer = (function () {
     if (!mount) return;
     const { announcements } = config;
     const post = announcements.featured;
+    const bgSrc = post.backgroundImage || post.image;
 
     mount.innerHTML = `
       <div class="section-header reveal">
@@ -591,11 +592,18 @@ window.AppRenderer = (function () {
         <h2 class="section-title" id="news-heading">${U.escapeHtml(announcements.title)}</h2>
       </div>
 
-      <article class="announcement-card ${post.image ? "announcement-card--has-image" : ""} reveal">
+      <a
+        class="announcement-card ${bgSrc ? "announcement-card--bg" : ""} reveal"
+        href="${U.escapeHtml(post.facebookUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="${U.escapeHtml(post.title)} — Ouvrir la publication sur Facebook"
+      >
         ${
-          post.image
-            ? `<div class="announcement-card__media">
-                <img src="${U.escapeHtml(post.image)}" alt="${U.escapeHtml(post.imageAlt || post.title)}" loading="lazy">
+          bgSrc
+            ? `<div class="announcement-card__bg" aria-hidden="true">
+                <img src="${U.escapeHtml(bgSrc)}" alt="" loading="lazy">
+                <div class="announcement-card__scrim"></div>
               </div>`
             : ""
         }
@@ -610,18 +618,13 @@ window.AppRenderer = (function () {
           </div>
           <h3 class="announcement-card__title">${U.escapeHtml(post.title)}</h3>
           <p class="announcement-card__text">${U.escapeHtml(post.summary)}</p>
-          <a
-            class="btn btn--gold"
-            href="${U.escapeHtml(post.facebookUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <span class="btn btn--gold announcement-card__cta">
             ${U.getIcon("facebook")}
             <span>Voir la publication sur Facebook</span>
             ${U.getIcon("external")}
-          </a>
+          </span>
         </div>
-      </article>
+      </a>
     `;
   }
 
