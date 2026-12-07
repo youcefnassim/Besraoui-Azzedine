@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Update the sitemap domain below once your custom production domain is live
+Sitemap: https://your-artist-domain.example/sitemap.xml
+

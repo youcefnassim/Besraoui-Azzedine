@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="beam1" x1="30%" y1="0%" x2="55%" y2="100%">
+      <stop offset="0%" stop-color="#E0C58A" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#C5A15B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam2" x1="75%" y1="0%" x2="45%" y2="100%">
+      <stop offset="0%" stop-color="#C5A15B" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#C5A15B" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0D0D"/>
+  <polygon points="360,0 440,0 780,720 180,720" fill="url(#beam1)"/>
+  <polygon points="880,0 950,0 1080,720 480,720" fill="url(#beam2)"/>
+  <rect x="28" y="28" width="1224" height="664" fill="none" stroke="#292929" stroke-width="1"/>
+  <line x1="200" y1="540" x2="1080" y2="540" stroke="#C5A15B" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="640" y="340" text-anchor="middle" fill="#E0C58A" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="8">LIVE PERFORMANCE 01</text>
+  <text x="640" y="382" text-anchor="middle" fill="#A5A5A5" font-family="Montserrat, Arial, sans-serif" font-size="14" letter-spacing="4">FACEBOOK VIDEO PLACEHOLDER · STAGE PHOTO PENDING</text>
+</svg>
+

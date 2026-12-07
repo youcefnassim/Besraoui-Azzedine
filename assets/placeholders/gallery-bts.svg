@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1120">
+  <defs>
+    <radialGradient id="g4" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#C5A15B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="1120" fill="#0F0F0F"/>
+  <rect width="960" height="1120" fill="url(#g4)"/>
+  <rect x="32" y="32" width="896" height="1056" fill="none" stroke="#C5A15B" stroke-opacity="0.3" stroke-width="1.5"/>
+  <!-- Camera Frame Corners -->
+  <g stroke="#E0C58A" stroke-opacity="0.55" stroke-width="2" fill="none">
+    <path d="M250 380 V310 H320"/>
+    <path d="M640 310 H710 V380"/>
+    <path d="M250 680 V750 H320"/>
+    <path d="M640 750 H710 V680"/>
+    <circle cx="480" cy="530" r="72"/>
+  </g>
+  <text x="480" y="900" text-anchor="middle" fill="#E0C58A" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="6">BEHIND THE SCENES</text>
+  <text x="480" y="936" text-anchor="middle" fill="#A5A5A5" font-family="Montserrat, Arial, sans-serif" font-size="13" letter-spacing="3">GALLERY PLACEHOLDER 04</text>
+</svg>
+

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — DARK LUXURY RAÏ VISUAL IDENTITY
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-primary: #080808;
+  --bg-secondary: #111111;
+  --bg-card: #181818;
+  --bg-elevated: #202020;
+
+  /* Gold Accents */
+  --gold: #C5A15B;
+  --gold-light: #E0C58A;
+  --gold-dim: rgba(197, 161, 91, 0.14);
+  --gold-border: rgba(197, 161, 91, 0.35);
+
+  /* Typography Colors */
+  --text-primary: #F5F0E7;
+  --text-secondary: #A5A5A5;
+  --text-muted: #7A7670;
+
+  /* Borders & Hairlines */
+  --border-subtle: #292929;
+  --border-strong: #3A3630;
+
+  /* Overlays */
+  --overlay-hero: rgba(8, 8, 8, 0.68);
+  --overlay-modal: rgba(8, 8, 8, 0.92);
+  --nav-scrolled-bg: rgba(8, 8, 8, 0.92);
+
+  /* Font Families */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-arabic: "Noto Sans Arabic", "Montserrat", sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 3vw, 2.5rem);
+  --text-3xl: clamp(2.125rem, 4vw, 3.25rem);
+  --text-hero: clamp(2.5rem, 6.2vw, 5.25rem);
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --section-pad-y: clamp(4.5rem, 9vw, 7.5rem);
+  --nav-height: 78px;
+
+  /* Shape & Elevation */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-luxury: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-gold: 0 12px 32px rgba(197, 161, 91, 0.12);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-med: 420ms;
+  --duration-slow: 750ms;
+}
+

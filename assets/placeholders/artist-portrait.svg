@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <radialGradient id="portraitGlow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#C5A15B" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#181818" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0B0B0B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="#111111"/>
+  <rect width="900" height="1200" fill="url(#portraitGlow)"/>
+  <rect x="36" y="36" width="828" height="1128" fill="none" stroke="#C5A15B" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="52" y="52" width="796" height="1096" fill="none" stroke="#292929" stroke-width="1"/>
+  <!-- Architectural Arch Frame -->
+  <path d="M180 1020 V430 C180 250 300 140 450 140 C600 140 720 250 720 430 V1020" fill="none" stroke="#E0C58A" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- Abstract Microphone Silhouette -->
+  <g transform="translate(450, 490)" fill="none" stroke="#C5A15B" stroke-opacity="0.65" stroke-width="2">
+    <rect x="-26" y="-85" width="52" height="92" rx="26"/>
+    <line x1="-26" y1="-48" x2="26" y2="-48" stroke-opacity="0.35"/>
+    <line x1="-26" y1="-30" x2="26" y2="-30" stroke-opacity="0.35"/>
+    <path d="M-46 -25 A46 46 0 0 0 46 -25"/>
+    <line x1="0" y1="21" x2="0" y2="115"/>
+    <line x1="-38" y1="115" x2="38" y2="115"/>
+  </g>
+  <text x="450" y="715" text-anchor="middle" fill="#E0C58A" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="5">ARTIST PORTRAIT PLACEHOLDER</text>
+  <text x="450" y="750" text-anchor="middle" fill="#A5A5A5" font-family="Montserrat, Arial, sans-serif" font-size="13" letter-spacing="2">RECOMMENDED RATIO 3:4 · CONFIGURABLE IN ARTIST.CONFIG.JS</text>
+</svg>
+

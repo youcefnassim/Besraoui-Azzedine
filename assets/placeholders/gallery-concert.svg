@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1120">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#E0C58A" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0B0B0B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="1120" fill="#101010"/>
+  <rect width="960" height="1120" fill="url(#g1)"/>
+  <rect x="32" y="32" width="896" height="1056" fill="none" stroke="#C5A15B" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M220 820 L480 280 L740 820" fill="none" stroke="#E0C58A" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="480" cy="480" r="120" fill="none" stroke="#C5A15B" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="480" y="900" text-anchor="middle" fill="#E0C58A" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="6">CONCERT PHOTOGRAPHY</text>
+  <text x="480" y="936" text-anchor="middle" fill="#A5A5A5" font-family="Montserrat, Arial, sans-serif" font-size="13" letter-spacing="3">GALLERY PLACEHOLDER 01</text>
+</svg>
+

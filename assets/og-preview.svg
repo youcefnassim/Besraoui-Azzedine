@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="ogGlow" cx="50%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#C5A15B" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#111111" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#080808"/>
+  <rect width="1200" height="630" fill="url(#ogGlow)"/>
+  <rect x="34" y="34" width="1132" height="562" fill="none" stroke="#C5A15B" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="46" y="46" width="1108" height="538" fill="none" stroke="#292929" stroke-width="1"/>
+  <text x="600" y="210" text-anchor="middle" fill="#C5A15B" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="8">OFFICIAL ARTIST WEBSITE</text>
+  <text x="600" y="310" text-anchor="middle" fill="#F5F0E7" font-family="Georgia, serif" font-size="60" font-weight="600" letter-spacing="4">BASRAOUI AZZEDINE</text>
+  <line x1="480" y1="350" x2="720" y2="350" stroke="#C5A15B" stroke-width="1.5"/>
+  <text x="600" y="410" text-anchor="middle" fill="#E0C58A" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="6">L'ÂME DU RAÏ TRADITIONNEL</text>
+  <text x="600" y="460" text-anchor="middle" fill="#A5A5A5" font-family="Montserrat, Arial, sans-serif" font-size="16" letter-spacing="2">Une voix, un héritage, une passion : le Raï.</text>
+</svg>
