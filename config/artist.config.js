@@ -48,10 +48,9 @@ window.ARTIST_CONFIG = {
     label: "BIOGRAPHIE",
     title: "À PROPOS DE L'ARTISTE",
     // Remplacer par le portrait vertical officiel (ex. "./assets/images/portrait.jpg")
-    portrait: "./assets/placeholders/artist-portrait.svg",
-    portraitAlt:
-      "Emplacement temporaire en attente du portrait officiel de BASRAOUI AZZEDINE",
-    isPlaceholderPortrait: true,
+    portrait: "./assets/image/img%20profile.jpg",
+    portraitAlt: "Portrait officiel de BASRAOUI AZZEDINE",
+    isPlaceholderPortrait: false,
     portraitBadge: "Portrait à venir",
     lead: "L'âme du Raï traditionnel",
     lang: "fr",
