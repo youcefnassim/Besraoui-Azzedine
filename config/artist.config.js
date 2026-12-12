@@ -234,6 +234,26 @@ window.ARTIST_CONFIG = {
     items: [
       {
         id: "gal-01",
+        category: "Live sur Scène · Alger",
+        title: "Festival National des Jeunes Talents",
+        caption:
+          "BASRAOUI AZZEDINE en prestation live avec orchestre lors du Festival National des Jeunes Talents dans les Arts du Chant (Alger).",
+        src: "./assets/image/img22.jpg",
+        alt: "BASRAOUI AZZEDINE chantant sur scène avec orchestre au Festival National des Jeunes Talents à Alger",
+        isPlaceholder: false,
+      },
+      {
+        id: "gal-02",
+        category: "Wilaya d'Alger · 25 Juin 2025",
+        title: "Publication Officielle — Wilaya d'Alger",
+        caption:
+          "Mise en avant de la prestation live de BASRAOUI AZZEDINE par la page officielle de la Wilaya d'Alger (25 juin 2025).",
+        src: "./assets/image/img21.jpg",
+        alt: "Publication de la Wilaya d'Alger du 25 juin 2025 montrant BASRAOUI AZZEDINE sur scène",
+        isPlaceholder: false,
+      },
+      {
+        id: "gal-03",
         category: "Sur Scène",
         title: "Remise de Distinction",
         caption:
@@ -243,7 +263,7 @@ window.ARTIST_CONFIG = {
         isPlaceholder: false,
       },
       {
-        id: "gal-02",
+        id: "gal-04",
         category: "Couverture TV · El Anis TV",
         title: "Cérémonie & Distinction — Université de Tlemcen",
         caption:
@@ -253,7 +273,7 @@ window.ARTIST_CONFIG = {
         isPlaceholder: false,
       },
       {
-        id: "gal-03",
+        id: "gal-05",
         category: "Interview TV · El Anis TV",
         title: "Entretien Télévisé",
         caption:
@@ -263,7 +283,7 @@ window.ARTIST_CONFIG = {
         isPlaceholder: false,
       },
       {
-        id: "gal-04",
+        id: "gal-06",
         category: "Événement Culturel",
         title: "Photo Officielle sur Scène",
         caption:
