@@ -318,20 +318,6 @@ window.ARTIST_CONFIG = {
     emailDisplayPlaceholder: "[E-MAIL PROFESSIONNEL À RENSEIGNER]",
     socials: [
       {
-        id: "instagram",
-        name: "Instagram",
-        handleLabel: "Publication fournie",
-        url: "https://www.instagram.com/p/DciuAYsDPd5/?fqnt=cHZ1Y2M2MGlidXBt",
-        available: true,
-      },
-      {
-        id: "facebook",
-        name: "Facebook",
-        handleLabel: "Publication fournie",
-        url: "https://www.facebook.com/share/p/1M76DxRqdY/?mibextid=wwXIfr",
-        available: true,
-      },
-      {
         id: "youtube",
         name: "YouTube",
         handleLabel: "@izzedin_basraoui",
