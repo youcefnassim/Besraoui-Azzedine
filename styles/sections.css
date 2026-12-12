@@ -576,6 +576,13 @@
   font-style: italic;
 }
 
+.about-cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
 /* --------------------------------------------------------------------------
    SECTION TOOLBAR (VIDEOS & HEADER ACTIONS)
    -------------------------------------------------------------------------- */
@@ -595,10 +602,104 @@
 /* --------------------------------------------------------------------------
    SECTION 05 & 06: OFFICIAL VIDEOS & LIVE PERFORMANCES
    -------------------------------------------------------------------------- */
+.cards-grid-single {
+  display: grid;
+  grid-template-columns: minmax(0, 620px);
+}
+
 .cards-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
+}
+
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+/* Audio Section */
+.audio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.audio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding: 1.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--gold);
+  transition:
+    transform var(--duration-med) var(--ease-luxury),
+    border-color var(--duration-med) var(--ease-luxury);
+}
+
+.audio-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-border);
+}
+
+.audio-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+}
+
+.audio-card__icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-light);
+}
+
+.audio-card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.audio-card__titles {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.audio-card__tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.audio-card__title {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.audio-card__sub {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.audio-player {
+  width: 100%;
+  height: 44px;
+  color-scheme: dark;
+  accent-color: var(--gold);
 }
 
 .media-card {
@@ -1736,6 +1837,8 @@
 
   .milestones-grid,
   .cards-grid-2,
+  .cards-grid-3,
+  .audio-grid,
   .form-row-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1771,6 +1874,14 @@
 
   .nav-toggle {
     display: none;
+  }
+
+  .milestones-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .gallery-item {

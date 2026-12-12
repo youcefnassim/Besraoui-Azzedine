@@ -171,6 +171,29 @@ window.AppRenderer = (function () {
           <div class="milestones-grid">
             ${milestonesHtml}
           </div>
+          ${
+            about.cv && about.cv.url
+              ? `<div class="about-cv-actions">
+                  <a
+                    class="btn btn--gold"
+                    href="${U.escapeHtml(about.cv.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ${U.getIcon("document")}
+                    <span>${U.escapeHtml(about.cv.viewLabel || "Consulter le CV (PDF)")}</span>
+                  </a>
+                  <a
+                    class="btn btn--outline"
+                    href="${U.escapeHtml(about.cv.url)}"
+                    download="${U.escapeHtml(about.cv.fileName || "CV.pdf")}"
+                  >
+                    ${U.getIcon("download")}
+                    <span>${U.escapeHtml(about.cv.downloadLabel || "Télécharger le CV")}</span>
+                  </a>
+                </div>`
+              : ""
+          }
         </div>
       </div>
     `;
@@ -183,9 +206,12 @@ window.AppRenderer = (function () {
 
     const cardsHtml = (videos.items || [])
       .map((item) => {
-        const videoId = U.extractYouTubeId(item.url);
-        const thumbUrl = U.getYouTubeThumbnail(videoId, item.thumbnailOverride);
-        const embedUrl = U.getYouTubeEmbedUrl(videoId);
+        const isFacebook = item.platform === "facebook";
+        const videoId = isFacebook ? null : U.extractYouTubeId(item.url);
+        const thumbUrl = isFacebook
+          ? item.thumbnailOverride || "./assets/placeholders/live-stage-1.svg"
+          : U.getYouTubeThumbnail(videoId, item.thumbnailOverride);
+        const embedUrl = isFacebook ? null : U.getYouTubeEmbedUrl(videoId);
         const titleText = item.title || "Vidéo officielle — Titre en attente de vérification";
         const dirAttr = item.dir ? `dir="${U.escapeHtml(item.dir)}"` : "";
         const langAttr = item.lang ? `lang="${U.escapeHtml(item.lang)}"` : "";
@@ -199,49 +225,74 @@ window.AppRenderer = (function () {
                 loading="lazy"
               >
               <div class="media-card__overlay">
-                <button
-                  class="play-trigger"
-                  type="button"
-                  data-open-video
-                  data-video-kind="embed"
-                  data-embed-url="${U.escapeHtml(embedUrl || "")}"
-                  data-external-url="${U.escapeHtml(item.url)}"
-                  data-video-title="${U.escapeHtml(titleText)}"
-                  data-video-tag="${U.escapeHtml(item.tag)}"
-                  aria-label="Lire ${U.escapeHtml(item.tag)}"
-                >
-                  ${U.getIcon("play")}
-                </button>
+                ${
+                  embedUrl
+                    ? `<button
+                        class="play-trigger"
+                        type="button"
+                        data-open-video
+                        data-video-kind="embed"
+                        data-embed-url="${U.escapeHtml(embedUrl)}"
+                        data-external-url="${U.escapeHtml(item.url)}"
+                        data-video-title="${U.escapeHtml(titleText)}"
+                        data-video-tag="${U.escapeHtml(item.tag)}"
+                        aria-label="Lire ${U.escapeHtml(item.tag)}"
+                      >
+                        ${U.getIcon("play")}
+                      </button>`
+                    : `<a
+                        class="play-trigger"
+                        href="${U.escapeHtml(item.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Regarder ${U.escapeHtml(item.tag)} sur Facebook"
+                      >
+                        ${U.getIcon("external")}
+                      </a>`
+                }
               </div>
               <span class="media-card__tag">${U.escapeHtml(item.tag)}</span>
             </div>
 
             <div class="media-card__body">
               <h3 class="media-card__title" ${dirAttr} ${langAttr}>${U.escapeHtml(titleText)}</h3>
-              <p class="media-card__meta">${U.escapeHtml(item.channelNote || "Lien officiel YouTube")}</p>
+              <p class="media-card__meta">${U.escapeHtml(item.channelNote || "Lien officiel")}</p>
               <div class="media-card__actions">
-                <button
-                  class="btn btn--gold"
-                  type="button"
-                  data-open-video
-                  data-video-kind="embed"
-                  data-embed-url="${U.escapeHtml(embedUrl || "")}"
-                  data-external-url="${U.escapeHtml(item.url)}"
-                  data-video-title="${U.escapeHtml(titleText)}"
-                  data-video-tag="${U.escapeHtml(item.tag)}"
-                >
-                  ${U.getIcon("play")}
-                  <span>Regarder la vidéo</span>
-                </button>
-                <a
-                  class="btn btn--outline"
-                  href="${U.escapeHtml(item.url)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Ouvrir sur YouTube</span>
-                  ${U.getIcon("external")}
-                </a>
+                ${
+                  embedUrl
+                    ? `<button
+                        class="btn btn--gold"
+                        type="button"
+                        data-open-video
+                        data-video-kind="embed"
+                        data-embed-url="${U.escapeHtml(embedUrl)}"
+                        data-external-url="${U.escapeHtml(item.url)}"
+                        data-video-title="${U.escapeHtml(titleText)}"
+                        data-video-tag="${U.escapeHtml(item.tag)}"
+                      >
+                        ${U.getIcon("play")}
+                        <span>Regarder la vidéo</span>
+                      </button>
+                      <a
+                        class="btn btn--outline"
+                        href="${U.escapeHtml(item.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>Ouvrir sur YouTube</span>
+                        ${U.getIcon("external")}
+                      </a>`
+                    : `<a
+                        class="btn btn--gold"
+                        href="${U.escapeHtml(item.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        ${U.getIcon("facebook")}
+                        <span>Regarder sur Facebook</span>
+                        ${U.getIcon("external")}
+                      </a>`
+                }
               </div>
             </div>
           </article>`;
@@ -270,7 +321,49 @@ window.AppRenderer = (function () {
             : ""
         }
       </div>
-      <div class="cards-grid-2">
+      <div class="cards-grid-3">
+        ${cardsHtml}
+      </div>
+    `;
+  }
+
+  function renderAudio(config) {
+    const mount = document.getElementById("audio-mount");
+    if (!mount || !config.audio) return;
+    const { audio } = config;
+
+    const cardsHtml = (audio.items || [])
+      .map(
+        (track) => `
+        <article class="audio-card reveal">
+          <div class="audio-card__head">
+            <span class="audio-card__icon" aria-hidden="true">${U.getIcon("audio")}</span>
+            <div class="audio-card__titles">
+              <span class="audio-card__tag">${U.escapeHtml(track.tag)}</span>
+              <h3 class="audio-card__title">${U.escapeHtml(track.title)}</h3>
+              <p class="audio-card__sub">${U.escapeHtml(track.subtitle || "")}</p>
+            </div>
+          </div>
+          <audio
+            class="audio-player"
+            controls
+            preload="none"
+            aria-label="${U.escapeHtml(track.title)}"
+          >
+            <source src="${U.escapeHtml(track.src)}" type="${U.escapeHtml(track.mime || "audio/mpeg")}">
+            Votre navigateur ne prend pas en charge la lecture audio HTML5.
+          </audio>
+        </article>`
+      )
+      .join("");
+
+    mount.innerHTML = `
+      <div class="section-header reveal">
+        <span class="section-eyebrow">${U.escapeHtml(audio.label)}</span>
+        <h2 class="section-title" id="audio-heading">${U.escapeHtml(audio.title)}</h2>
+        <p class="section-intro">${U.escapeHtml(audio.intro)}</p>
+      </div>
+      <div class="audio-grid">
         ${cardsHtml}
       </div>
     `;
@@ -414,7 +507,7 @@ window.AppRenderer = (function () {
           ? `
         <div class="subsection-block">
           <h3 class="subsection-label reveal">${U.escapeHtml(livePerformances.localSessionsTitle || "Interprétations Vocales")}</h3>
-          <div class="cards-grid-2">
+          <div class="cards-grid-3">
             ${localHtml}
           </div>
         </div>`
@@ -425,8 +518,8 @@ window.AppRenderer = (function () {
         fbItems.length > 0
           ? `
         <div class="subsection-block">
-          <h3 class="subsection-label reveal">${U.escapeHtml(livePerformances.facebookArchiveTitle || "Archives Facebook Live")}</h3>
-          <div class="cards-grid-2">
+          <h3 class="subsection-label reveal">${U.escapeHtml(livePerformances.facebookArchiveTitle || "Archive Facebook Live")}</h3>
+          <div class="${fbItems.length === 1 ? "cards-grid-single" : "cards-grid-2"}">
             ${fbHtml}
           </div>
         </div>`
@@ -823,6 +916,7 @@ window.AppRenderer = (function () {
           <a href="#home">Accueil</a>
           <a href="#about">À propos</a>
           <a href="#videos">Vidéos</a>
+          <a href="#audio">Audio</a>
           <a href="#live">Live</a>
           <a href="#gallery">Galerie</a>
           <a href="#events">Événements</a>
@@ -852,6 +946,7 @@ window.AppRenderer = (function () {
     renderHero(config);
     renderAbout(config);
     renderVideos(config);
+    renderAudio(config);
     renderLive(config);
     renderGallery(config);
     renderNews(config);

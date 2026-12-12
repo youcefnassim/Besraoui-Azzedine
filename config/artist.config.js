@@ -19,7 +19,7 @@ window.ARTIST_CONFIG = {
 
   artist: {
     stageName: "BASRAOUI AZZEDINE",
-    category: "Chanteur de Raï Traditionnel · Maghnia, Tlemcen",
+    category: "North African music, Tarab, operatic music · Maghnia, Tlemcen",
     tagline: "L'ÂME DU RAÏ TRADITIONNEL",
     subtitle: "Une voix, un héritage, une passion : le Raï.",
     heroLabel: "SITE OFFICIEL DE L'ARTISTE",
@@ -63,8 +63,8 @@ window.ARTIST_CONFIG = {
     signature: "BASRAOUI AZZEDINE — Une voix, un héritage, une passion : le Raï.",
     milestones: [
       {
-        label: "Genre Musical",
-        value: "Raï traditionnel · Patrimoine algérien",
+        label: "Style Musical",
+        value: "North African music, Tarab, operatic music",
         isPlaceholder: false,
       },
       {
@@ -77,24 +77,26 @@ window.ARTIST_CONFIG = {
         value: "Authenticité, émotion & héritage musical",
         isPlaceholder: false,
       },
-      {
-        label: "Parcours & Scènes",
-        value: "[Jalons de carrière à compléter]",
-        isPlaceholder: true,
-      },
     ],
+    cv: {
+      viewLabel: "Consulter le CV (PDF)",
+      downloadLabel: "Télécharger le CV",
+      url: "./assets/image/azzo.pdf",
+      fileName: "CV-BASRAOUI-AZZEDINE.pdf",
+    },
   },
 
   videos: {
     label: "VIDÉOS OFFICIELLES",
     title: "VOIR & ÉCOUTER",
     intro:
-      "Passages télévisés et vidéos YouTube officielles. Les miniatures sont générées directement à partir des identifiants YouTube avec lecture intégrée et lien direct.",
+      "Passages télévisés sur YouTube et vidéo live partagée sur Facebook.",
     channelUrl: "https://youtube.com/@izzedin_basraoui?si=bAeMDudlnuMAKOnJ",
     channelCtaLabel: "Chaîne YouTube Officielle",
     items: [
       {
         id: "video-01",
+        platform: "youtube",
         tag: "PASSAGE YOUTUBE 01",
         url: "https://youtu.be/BR_jsmWQwc8?si=fkhr7oWImkQSpYwQ",
         // Titre officiel vérifié via YouTube oEmbed (Chaîne : A Z Z O)
@@ -107,6 +109,7 @@ window.ARTIST_CONFIG = {
       },
       {
         id: "video-02",
+        platform: "youtube",
         tag: "PASSAGE YOUTUBE 02",
         url: "https://youtu.be/C4VJxpJvY48?si=7fwsZvMv7yz_gEnl",
         // Titre officiel vérifié via YouTube oEmbed (Chaîne : A Z Z O)
@@ -117,6 +120,40 @@ window.ARTIST_CONFIG = {
         channelNote: "YouTube · Titre officiel vérifié (Chaîne A Z Z O)",
         thumbnailOverride: "https://i.ytimg.com/vi/C4VJxpJvY48/hqdefault.jpg",
       },
+      {
+        id: "video-03",
+        platform: "facebook",
+        tag: "VIDÉO FACEBOOK",
+        url: "https://www.facebook.com/share/v/1E9YDoReLR/?mibextid=wwXIfr",
+        title: "Performance Live — Vidéo Facebook",
+        channelNote: "Facebook · Publication vidéo officielle",
+        thumbnailOverride: "./assets/placeholders/live-stage-1.svg",
+      },
+    ],
+  },
+
+  audio: {
+    label: "ÉCOUTE AUDIO",
+    title: "AUDIO",
+    intro:
+      "Extraits audio et interprétations vocales de BASRAOUI AZZEDINE. Lancez l'écoute directement ci-dessous.",
+    items: [
+      {
+        id: "audio-01",
+        tag: "AUDIO 01 · MP3",
+        title: "Interprétation Raï — Audio Studio",
+        subtitle: "Format MP3 · Écoute directe",
+        src: "./assets/image/AUDIO1.mp3",
+        mime: "audio/mpeg",
+      },
+      {
+        id: "audio-02",
+        tag: "AUDIO 02 · WAV",
+        title: "Fadl Cover — Interprétation Vocale",
+        subtitle: "Format WAV haute fidélité · 5 min 07 s",
+        src: "./assets/image/azzedddin%20Fadl%20cover_3.wav",
+        mime: "audio/wav",
+      },
     ],
   },
 
@@ -124,7 +161,7 @@ window.ARTIST_CONFIG = {
     label: "SUR SCÈNE & SESSIONS",
     title: "MOMENTS LIVE & INTERPRÉTATIONS",
     intro:
-      "Interprétations vocales filmées de BASRAOUI AZZEDINE et extraits de performances live partagés sur Facebook.",
+      "Interprétations vocales filmées de BASRAOUI AZZEDINE et extrait live partagé sur Facebook.",
     localSessionsTitle: "Interprétations Vocales",
     localVideos: [
       {
@@ -147,26 +184,22 @@ window.ARTIST_CONFIG = {
         poster: "./assets/videos/performance-02-poster.jpg",
         orientation: "portrait",
       },
+      {
+        id: "session-03",
+        tag: "INTERPRÉTATION 03",
+        title: "Dernière Danse — Interprétation Vocale",
+        description:
+          "Interprétation vocale filmée en format vertical.",
+        src: "./assets/image/video2.mp4",
+        poster: "./assets/videos/video2-poster.jpg",
+        orientation: "portrait",
+      },
     ],
-    facebookArchiveTitle: "Archives Facebook Live",
+    facebookArchiveTitle: "Archive Facebook Live",
     items: [
       {
-        id: "live-01",
-        tag: "PERFORMANCE FACEBOOK 01",
-        title: "Extrait Live — Vidéo Facebook",
-        description:
-          "Publication vidéo Facebook fournie par l'artiste. Le lien s'ouvre directement sur la publication originale.",
-        facebookUrl:
-          "https://www.facebook.com/share/v/1E9YDoReLR/?mibextid=wwXIfr",
-        embedUrl: null,
-        thumbnail: "./assets/placeholders/live-stage-1.svg",
-        thumbnailAlt:
-          "Emplacement visuel de scène pour l'extrait live Facebook 01",
-        isPlaceholder: true,
-      },
-      {
         id: "live-02",
-        tag: "PERFORMANCE FACEBOOK 02",
+        tag: "PERFORMANCE FACEBOOK",
         title: "Extrait Live — Vidéo Facebook",
         description:
           "Publication vidéo Facebook fournie par l'artiste. Le lien s'ouvre directement sur la publication originale.",
@@ -175,7 +208,7 @@ window.ARTIST_CONFIG = {
         embedUrl: null,
         thumbnail: "./assets/placeholders/live-stage-2.svg",
         thumbnailAlt:
-          "Emplacement visuel de scène pour l'extrait live Facebook 02",
+          "Emplacement visuel de scène pour l'extrait live Facebook",
         isPlaceholder: true,
       },
     ],

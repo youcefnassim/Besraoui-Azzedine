@@ -36,7 +36,7 @@
 
   function initSectionObserver() {
     const navLinks = Array.from(document.querySelectorAll(".primary-nav .nav-link"));
-    const sectionIds = ["home", "about", "videos", "live", "gallery", "events", "contact"];
+    const sectionIds = ["home", "about", "videos", "audio", "live", "gallery", "events", "contact"];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -129,10 +129,10 @@
     });
   }
 
-  function pauseAllInlineVideos(exceptVideo) {
-    document.querySelectorAll(".session-video").forEach((video) => {
-      if (video !== exceptVideo && !video.paused) {
-        video.pause();
+  function pauseAllInlineVideos(exceptEl) {
+    document.querySelectorAll(".session-video, .audio-player").forEach((media) => {
+      if (media !== exceptEl && !media.paused) {
+        media.pause();
       }
     });
   }
@@ -141,7 +141,11 @@
     document.addEventListener(
       "play",
       (e) => {
-        if (e.target && e.target.classList && e.target.classList.contains("session-video")) {
+        if (
+          e.target &&
+          e.target.classList &&
+          (e.target.classList.contains("session-video") || e.target.classList.contains("audio-player"))
+        ) {
           pauseAllInlineVideos(e.target);
         }
       },
