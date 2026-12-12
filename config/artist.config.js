@@ -125,8 +125,12 @@ window.ARTIST_CONFIG = {
         platform: "facebook",
         tag: "VIDÉO FACEBOOK",
         url: "https://www.facebook.com/share/v/1E9YDoReLR/?mibextid=wwXIfr",
-        title: "Performance Live — Vidéo Facebook",
-        channelNote: "Facebook · Publication vidéo officielle",
+        embedUrl:
+          "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FTv6.chababia%2Fvideos%2F662470930182598%2F&show_text=false",
+        title: "الشبابية Morning — القناة الشبابية",
+        dir: "rtl",
+        lang: "ar",
+        channelNote: "Facebook · TV6 Chababia (القناة الشبابية)",
         thumbnailOverride: "./assets/placeholders/live-stage-1.svg",
       },
     ],
@@ -200,16 +204,17 @@ window.ARTIST_CONFIG = {
       {
         id: "live-02",
         tag: "PERFORMANCE FACEBOOK",
-        title: "Extrait Live — Vidéo Facebook",
+        title: "Passage TV — القناة الشبابية (TV6 Chababia)",
         description:
-          "Publication vidéo Facebook fournie par l'artiste. Le lien s'ouvre directement sur la publication originale.",
+          "Vidéo diffusée sur la chaîne TV6 Chababia (القناة الشبابية). Lancez directement la lecture ci-dessus ou ouvrez la publication sur Facebook.",
         facebookUrl:
           "https://www.facebook.com/share/v/1A5cy65T91/?mibextid=wwXIfr",
-        embedUrl: null,
+        embedUrl:
+          "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FTv6.chababia%2Fvideos%2F968809768114219%2F&show_text=false",
         thumbnail: "./assets/placeholders/live-stage-2.svg",
         thumbnailAlt:
-          "Emplacement visuel de scène pour l'extrait live Facebook",
-        isPlaceholder: true,
+          "Vidéo officielle sur القناة الشبابية (TV6 Chababia)",
+        isPlaceholder: false,
       },
     ],
   },

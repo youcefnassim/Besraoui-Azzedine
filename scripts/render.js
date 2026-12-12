@@ -211,61 +211,106 @@ window.AppRenderer = (function () {
         const thumbUrl = isFacebook
           ? item.thumbnailOverride || "./assets/placeholders/live-stage-1.svg"
           : U.getYouTubeThumbnail(videoId, item.thumbnailOverride);
-        const embedUrl = isFacebook ? null : U.getYouTubeEmbedUrl(videoId);
+        const embedUrl = isFacebook ? item.embedUrl || null : U.getYouTubeEmbedUrl(videoId);
         const titleText = item.title || "Vidéo officielle — Titre en attente de vérification";
         const dirAttr = item.dir ? `dir="${U.escapeHtml(item.dir)}"` : "";
         const langAttr = item.lang ? `lang="${U.escapeHtml(item.lang)}"` : "";
 
+        const mediaBox =
+          isFacebook && embedUrl
+            ? `<div class="media-card__thumb media-card__thumb--embed">
+                <iframe
+                  src="${U.escapeHtml(embedUrl)}"
+                  title="${U.escapeHtml(titleText)}"
+                  loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>`
+            : `<div class="media-card__thumb">
+                <img
+                  src="${U.escapeHtml(thumbUrl)}"
+                  alt="Miniature ${U.escapeHtml(item.tag)}"
+                  loading="lazy"
+                >
+                <div class="media-card__overlay">
+                  ${
+                    embedUrl
+                      ? `<button
+                          class="play-trigger"
+                          type="button"
+                          data-open-video
+                          data-video-kind="embed"
+                          data-embed-url="${U.escapeHtml(embedUrl)}"
+                          data-external-url="${U.escapeHtml(item.url)}"
+                          data-video-title="${U.escapeHtml(titleText)}"
+                          data-video-tag="${U.escapeHtml(item.tag)}"
+                          aria-label="Lire ${U.escapeHtml(item.tag)}"
+                        >
+                          ${U.getIcon("play")}
+                        </button>`
+                      : `<a
+                          class="play-trigger"
+                          href="${U.escapeHtml(item.url)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Regarder ${U.escapeHtml(item.tag)} sur Facebook"
+                        >
+                          ${U.getIcon("external")}
+                        </a>`
+                  }
+                </div>
+                <span class="media-card__tag">${U.escapeHtml(item.tag)}</span>
+              </div>`;
+
         return `
           <article class="media-card reveal">
-            <div class="media-card__thumb">
-              <img
-                src="${U.escapeHtml(thumbUrl)}"
-                alt="Miniature ${U.escapeHtml(item.tag)}"
-                loading="lazy"
-              >
-              <div class="media-card__overlay">
-                ${
-                  embedUrl
-                    ? `<button
-                        class="play-trigger"
-                        type="button"
-                        data-open-video
-                        data-video-kind="embed"
-                        data-embed-url="${U.escapeHtml(embedUrl)}"
-                        data-external-url="${U.escapeHtml(item.url)}"
-                        data-video-title="${U.escapeHtml(titleText)}"
-                        data-video-tag="${U.escapeHtml(item.tag)}"
-                        aria-label="Lire ${U.escapeHtml(item.tag)}"
-                      >
-                        ${U.getIcon("play")}
-                      </button>`
-                    : `<a
-                        class="play-trigger"
-                        href="${U.escapeHtml(item.url)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Regarder ${U.escapeHtml(item.tag)} sur Facebook"
-                      >
-                        ${U.getIcon("external")}
-                      </a>`
-                }
-              </div>
-              <span class="media-card__tag">${U.escapeHtml(item.tag)}</span>
-            </div>
+            ${mediaBox}
 
             <div class="media-card__body">
+              ${
+                isFacebook && embedUrl
+                  ? `<span class="media-card__tag media-card__tag--inline">${U.escapeHtml(item.tag)}</span>`
+                  : ""
+              }
               <h3 class="media-card__title" ${dirAttr} ${langAttr}>${U.escapeHtml(titleText)}</h3>
               <p class="media-card__meta">${U.escapeHtml(item.channelNote || "Lien officiel")}</p>
               <div class="media-card__actions">
                 ${
-                  embedUrl
-                    ? `<button
+                  isFacebook
+                    ? `<a
+                        class="btn btn--gold"
+                        href="${U.escapeHtml(item.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        ${U.getIcon("facebook")}
+                        <span>Voir sur Facebook</span>
+                        ${U.getIcon("external")}
+                      </a>
+                      ${
+                        embedUrl
+                          ? `<button
+                              class="btn btn--outline"
+                              type="button"
+                              data-open-video
+                              data-video-kind="embed"
+                              data-embed-url="${U.escapeHtml(embedUrl)}"
+                              data-external-url="${U.escapeHtml(item.url)}"
+                              data-video-title="${U.escapeHtml(titleText)}"
+                              data-video-tag="${U.escapeHtml(item.tag)}"
+                            >
+                              ${U.getIcon("play")}
+                              <span>Agrandir</span>
+                            </button>`
+                          : ""
+                      }`
+                    : `<button
                         class="btn btn--gold"
                         type="button"
                         data-open-video
                         data-video-kind="embed"
-                        data-embed-url="${U.escapeHtml(embedUrl)}"
+                        data-embed-url="${U.escapeHtml(embedUrl || "")}"
                         data-external-url="${U.escapeHtml(item.url)}"
                         data-video-title="${U.escapeHtml(titleText)}"
                         data-video-tag="${U.escapeHtml(item.tag)}"
@@ -280,16 +325,6 @@ window.AppRenderer = (function () {
                         rel="noopener noreferrer"
                       >
                         <span>Ouvrir sur YouTube</span>
-                        ${U.getIcon("external")}
-                      </a>`
-                    : `<a
-                        class="btn btn--gold"
-                        href="${U.escapeHtml(item.url)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ${U.getIcon("facebook")}
-                        <span>Regarder sur Facebook</span>
                         ${U.getIcon("external")}
                       </a>`
                 }
@@ -426,46 +461,59 @@ window.AppRenderer = (function () {
         const hasCanonicalEmbed = Boolean(item.embedUrl);
         return `
           <article class="media-card reveal">
-            <div class="media-card__thumb">
-              <img
-                src="${U.escapeHtml(item.thumbnail)}"
-                alt="${U.escapeHtml(item.thumbnailAlt)}"
-                loading="lazy"
-              >
-              <div class="media-card__overlay">
-                ${
-                  hasCanonicalEmbed
-                    ? `<button
-                        class="play-trigger"
-                        type="button"
-                        data-open-video
-                        data-video-kind="embed"
-                        data-embed-url="${U.escapeHtml(item.embedUrl)}"
-                        data-external-url="${U.escapeHtml(item.facebookUrl)}"
-                        data-video-title="${U.escapeHtml(item.title)}"
-                        data-video-tag="${U.escapeHtml(item.tag)}"
-                        aria-label="Lire ${U.escapeHtml(item.title)}"
-                      >${U.getIcon("play")}</button>`
-                    : `<a
+            ${
+              hasCanonicalEmbed
+                ? `<div class="media-card__thumb media-card__thumb--embed">
+                    <iframe
+                      src="${U.escapeHtml(item.embedUrl)}"
+                      title="${U.escapeHtml(item.title)}"
+                      loading="lazy"
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                      allowfullscreen
+                    ></iframe>
+                  </div>`
+                : `<div class="media-card__thumb">
+                    <img
+                      src="${U.escapeHtml(item.thumbnail)}"
+                      alt="${U.escapeHtml(item.thumbnailAlt)}"
+                      loading="lazy"
+                    >
+                    <div class="media-card__overlay">
+                      <a
                         class="play-trigger"
                         href="${U.escapeHtml(item.facebookUrl)}"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Regarder ${U.escapeHtml(item.tag)} sur Facebook"
-                      >${U.getIcon("external")}</a>`
-                }
-              </div>
-              <span class="media-card__tag">${U.escapeHtml(item.tag)}</span>
-            </div>
+                      >${U.getIcon("external")}</a>
+                    </div>
+                    <span class="media-card__tag">${U.escapeHtml(item.tag)}</span>
+                  </div>`
+            }
 
             <div class="media-card__body">
+              ${
+                hasCanonicalEmbed
+                  ? `<span class="media-card__tag media-card__tag--inline">${U.escapeHtml(item.tag)}</span>`
+                  : ""
+              }
               <h3 class="media-card__title">${U.escapeHtml(item.title)}</h3>
               <p class="media-card__desc">${U.escapeHtml(item.description)}</p>
               <div class="media-card__actions">
+                <a
+                  class="btn btn--gold"
+                  href="${U.escapeHtml(item.facebookUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ${U.getIcon("facebook")}
+                  <span>Voir sur Facebook</span>
+                  ${U.getIcon("external")}
+                </a>
                 ${
                   hasCanonicalEmbed
                     ? `<button
-                        class="btn btn--gold"
+                        class="btn btn--outline"
                         type="button"
                         data-open-video
                         data-video-kind="embed"
@@ -475,20 +523,10 @@ window.AppRenderer = (function () {
                         data-video-tag="${U.escapeHtml(item.tag)}"
                       >
                         ${U.getIcon("play")}
-                        <span>Lire la performance</span>
+                        <span>Agrandir</span>
                       </button>`
                     : ""
                 }
-                <a
-                  class="btn ${hasCanonicalEmbed ? "btn--outline" : "btn--gold"}"
-                  href="${U.escapeHtml(item.facebookUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ${U.getIcon("facebook")}
-                  <span>Regarder sur Facebook</span>
-                  ${U.getIcon("external")}
-                </a>
               </div>
             </div>
           </article>`;
